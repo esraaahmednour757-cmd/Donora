@@ -992,3 +992,75 @@ button.add-article-btn{border:0;cursor:pointer;font-family:inherit}
 #article-list{display:flex;gap:24px;justify-content:center}
 #article-list .article-card{margin:0;max-width:100%}
 button.read-more{background:none;border:0;cursor:pointer;color:var(--red);margin-left:12px}
+
+/* Donors Results (Find Donors) */
+.donors-results {
+    margin-top: 35px;
+    display: grid;
+    gap: 15px;
+}
+
+.donor-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-right: 6px solid var(--red);
+    border-radius: 10px;
+}
+
+.donor-blood {
+    flex: 0 0 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--red-light);
+    color: var(--red-dark);
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 50%;
+}
+
+.donor-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.donor-name {
+    color: var(--text);
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.donor-location {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.donor-contact {
+    padding: 10px 22px;
+    background: var(--red);
+    color: var(--white);
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.donor-contact:hover {
+    background: var(--red-dark);
+}
+
+@media (max-width: 600px) {
+    .donor-card {
+        flex-wrap: wrap;
+    }
+
+    .donor-contact {
+        width: 100%;
+        text-align: center;
+    }
+}
