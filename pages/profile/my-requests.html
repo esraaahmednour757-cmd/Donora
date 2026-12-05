@@ -509,75 +509,14 @@ button[type="submit"]:hover,
     border-color: #ef4444;
 }
     </style>
+<link rel="stylesheet" href="../../css/layout.css">
 </head>
 
 <body>
 
 <!-- ================= NAVBAR ================= -->
 
-<nav class="main-navbar">
-    <div class="navbar-container">
-
-        <div class="d-flex align-items-center justify-content-between flex-wrap">
-
-            <!-- Logo -->
-            <a href="#" class="navbar-brand text-decoration-none">
-                <i class="bi bi-droplet-fill brand-icon"></i>
-                Donora
-            </a>
-
-            <!-- Navigation -->
-            <div class="nav-buttons">
-
-                <a href="#" class="nav-button">
-                    <i class="bi bi-phone"></i>
-                    Install App
-                </a>
-
-                <a href="#" class="nav-button active">
-                    <i class="bi bi-grid"></i>
-                    My Account
-                </a>
-
-                <a href="#" class="nav-button">
-                    <i class="bi bi-search"></i>
-                    Find Donors
-                </a>
-
-                <a href="#" class="nav-button">
-                    <i class="bi bi-droplet"></i>
-                    Blood Requests
-                </a>
-
-                <a href="#" class="nav-button">
-                    <i class="bi bi-heart"></i>
-                    Why Donate?
-                </a>
-
-                <a href="#" class="nav-button">
-                    <i class="bi bi-file-text"></i>
-                    Medical Articles
-                </a>
-
-            </div>
-
-            <!-- Right buttons -->
-            <div class="d-flex gap-2 mt-2 mt-lg-0">
-
-                <a href="#" class="nav-button">
-                    EN <i class="bi bi-globe"></i>
-                </a>
-
-                <a href="#" class="nav-button">
-                    Log Out <i class="bi bi-box-arrow-up-right"></i>
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-</nav>
+<header class="d-header"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><nav class="d-nav"><a href="../../index.html">Home</a><a href="../../index.html#find-donors">Find Donors</a><a href="../donation/requests.html">Blood Requests</a><a href="../articles/why-donate.html">Why Donate?</a><a href="../articles/articles.html">Medical Articles</a><a href="summary.html">My Account</a></nav><div class="d-actions"><a class="d-register" href="../auth/create-account.html">Create Account</a><a class="d-login" href="../auth/login.html">Login</a></div></header>
 
 
 <!-- ================= MAIN CONTENT ================= -->
@@ -587,8 +526,8 @@ button[type="submit"]:hover,
     <!-- Account Tabs -->
     <div class="account-tabs">
 
-        <a href="#" class="account-tab">Overview</a>
-        <a href="#" class="account-tab">Profile</a>
+        <a href="summary.html" class="account-tab">Overview</a>
+        <a href="profile.html" class="account-tab">Profile</a>
         <a href="#" class="account-tab">Password</a>
         <a href="#" class="account-tab">Privacy</a>
         <a href="#" class="account-tab">Availability</a>
@@ -934,74 +873,7 @@ button[type="submit"]:hover,
 
 <!-- ================= FOOTER ================= -->
 
-<footer class="main-footer">
-
-    <div class="footer-container">
-
-        <div class="row align-items-center gy-4">
-
-            <!-- Logo -->
-            <div class="col-lg-4">
-
-                <div class="footer-logo">
-                    <i class="bi bi-heart-pulse"></i>
-                    Donora
-                </div>
-
-                <p class="text-secondary mt-2 mb-0">
-                    Together, we save lives.
-                </p>
-
-            </div>
-
-
-            <!-- Footer Links -->
-            <div class="col-lg-4">
-
-                <div class="footer-links justify-content-center">
-
-                    <a href="#" class="footer-link">Home</a>
-                    <a href="#" class="footer-link">About Us</a>
-                    <a href="#" class="footer-link">Contact</a>
-
-                </div>
-
-            </div>
-
-
-            <!-- Social -->
-            <div class="col-lg-4 text-lg-end">
-
-                <div class="social-icons">
-
-                    <a href="#">
-                        <i class="bi bi-facebook"></i>
-                    </a>
-
-                    <a href="#">
-                        <i class="bi bi-instagram"></i>
-                    </a>
-
-                    <a href="#">
-                        <i class="bi bi-whatsapp"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="copyright">
-
-            © 2026 Donora. All rights reserved.
-
-        </div>
-
-    </div>
-
-</footer>
+<footer class="d-footer"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><p>Connecting donors and patients to save lives.</p><small>© 2026 Donora. All rights reserved.</small></footer>
 
 
 <!-- ================= JAVASCRIPT ================= -->

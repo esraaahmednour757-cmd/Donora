@@ -5,13 +5,13 @@
 }
 
 :root {
-  --navy: #172b4d;
-  --burgundy: #74384d;
-  --teal: #278d9a;
+  --navy: #0D47A1;
+  --burgundy: #D32F2F;
+  --teal: #1565C0;
   --text: #263238;
   --muted: #66758a;
-  --border: #dce2e8;
-  --page-bg: #f2f4f7;
+  --border: #E2E8F0;
+  --page-bg: #F5F9FF;
   --white: #fff;
   --blue: #1565c0;
   --blue-dark: #0d47a1;
@@ -73,7 +73,7 @@ body {
   font-weight: 700;
   font-size: 14px;
   padding: 9px 13px;
-  border: 1px solid #dce2e8;
+  border: 1px solid #E2E8F0;
   border-radius: 9px;
   background: #fff;
 }
@@ -99,8 +99,8 @@ body {
   box-shadow: 0 3px 18px rgba(25, 40, 60, .045);
 }
 
-h1 {
-  color: #172b4d;
+.page h1 {
+  color: #0D47A1;
   font-size: clamp(34px, 4vw, 48px);
   line-height: 1.2;
   font-weight: 800;
@@ -108,35 +108,35 @@ h1 {
 }
 
 blockquote {
-  background: linear-gradient(90deg, #f7e9ed, #fbf2f4);
-  border-left: 5px solid #79384e;
+  background: linear-gradient(90deg, #E3F2FD, #F5F9FF);
+  border-left: 5px solid #D32F2F;
   border-radius: 8px;
   padding: 17px 25px;
   margin-bottom: 23px;
-  color: #34334b;
+  color: #263238;
   font-size: 22px;
   line-height: 1.45;
   font-weight: 800;
 }
 
-p {
+.page p {
   font-size: 18px;
   line-height: 1.8;
-  color: #344255;
+  color: #263238;
 }
 
 .intro {
   margin-bottom: 38px;
 }
 
-hr {
+.page hr {
   border: 0;
-  border-top: 1px solid #dfe4e9;
+  border-top: 1px solid #E2E8F0;
   margin: 34px 0 22px;
 }
 
-section h2 {
-  color: #27334a;
+.page section h2 {
+  color: #0D47A1;
   font-size: 29px;
   line-height: 1.35;
   font-weight: 800;
@@ -146,18 +146,18 @@ section h2 {
   gap: 12px;
 }
 
-section h2::before {
+.page section h2::before {
   content: "";
   flex: 0 0 14px;
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #172b4d;
+  background: #0D47A1;
   transform: translateY(-2px);
 }
 
-section:nth-of-type(odd) h2 {
-  color: #704052;
+.page section:nth-of-type(odd) h2 {
+  color: #D32F2F;
 }
 
 .boxed-list {
@@ -168,13 +168,13 @@ section:nth-of-type(odd) h2 {
 
 .boxed-list li {
   position: relative;
-  border: 1px solid #dce2e8;
+  border: 1px solid #E2E8F0;
   border-radius: 11px;
   padding: 15px 20px 15px 60px;
   min-height: 66px;
   font-size: 18px;
   line-height: 1.6;
-  color: #344255;
+  color: #263238;
   background: #fff;
 }
 
@@ -237,7 +237,7 @@ section:nth-of-type(odd) h2 {
   margin-top: 24px;
   font-size: 19px;
   font-weight: 800;
-  color: #27334a;
+  color: #0D47A1;
 }
 
 .site-footer {
@@ -328,7 +328,7 @@ section:nth-of-type(odd) h2 {
 
 .video-frame {
   aspect-ratio: 16 / 9;
-  background: #172b4d;
+  background: #0D47A1;
 }
 
 .video-frame iframe {

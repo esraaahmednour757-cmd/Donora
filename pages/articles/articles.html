@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical Articles | Donora</title>
+
+    <link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/layout.css">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+
+    <header class="d-header"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><nav class="d-nav"><a href="../../index.html">Home</a><a href="../../index.html#find-donors">Find Donors</a><a href="../donation/requests.html">Blood Requests</a><a href="why-donate.html">Why Donate?</a><a href="articles.html" class="active">Medical Articles</a><a href="../profile/summary.html">My Account</a></nav><div class="d-actions"><a class="d-register" href="../auth/create-account.html">Create Account</a><a class="d-login" href="../auth/login.html">Login</a></div></header>
+
+
+    <!-- Add Article Section -->
+
+    <section class="add-article-section">
+
+        <div class="container">
+
+            <button type="button" class="add-article-btn" id="add-btn">+ Add Article</button>
+            <form class="article-form" id="article-form" hidden>
+                <input name="title" placeholder="Article title" required maxlength="150">
+                <input name="author" placeholder="Author name" required maxlength="60">
+                <textarea name="body" rows="8" placeholder="Article text" required></textarea>
+                <label>Image (optional, max 1 MB) <input type="file" name="image" accept="image/*"></label>
+                <button type="submit" class="read-btn">Publish</button>
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Articles Section -->
+
+    <section class="articles-section">
+        <div class="container" id="article-list">
+
+            <!-- Article Card -->
+
+            <div class="article-card">
+
+                <!-- Article Image -->
+
+                <div class="article-image">
+                    <img src="../../images/article-image.jpg" alt="Blood Donation">
+                </div>
+
+
+                <!-- Article Content -->
+
+                <div class="article-content">
+
+                    <h2>Who Can Donate Blood?</h2>
+
+                    <!-- Article Information -->
+
+                    <div class="article-info">
+
+                        <span class="article-date">
+                            October 20, 2026
+                        </span>
+
+                        <span class="article-author">
+                            Donora Team
+                        </span>
+
+                    </div>
+
+
+                    <!-- Article Description -->
+
+                    <p class="article-description">
+                        Learn who can donate blood, the basic
+                        eligibility requirements, and how blood
+                        donation helps save lives.
+
+                        <a href="article-details.html" class="read-more">
+                            Read More
+                        </a>
+                    </p>
+
+
+                    <!-- Read Article Button -->
+
+                    <a href="article-details.html" class="read-btn">
+                        Read Article
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer Section -->
+
+    <footer class="d-footer"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><p>Connecting donors and patients to save lives.</p><small>© 2026 Donora. All rights reserved.</small></footer>
+
+<script src="../../js/articles.js"></script>
+</body>
+
+</html>

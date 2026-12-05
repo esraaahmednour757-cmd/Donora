@@ -1,11 +1,11 @@
 
 
 :root {
-    --guide-red: #8B1A1A;
-    --guide-red-soft: #FDF3F3;
-    --guide-red-ring: #F8DADA;
-    --guide-teal: #0F766E;
-    --guide-bg: #FAFAF6;
+    --guide-red: #0D47A1;
+    --guide-red-soft: #F5F9FF;
+    --guide-red-ring: #E3F2FD;
+    --guide-teal: #1565C0;
+    --guide-bg: #F5F9FF;
     --guide-border: #E5E7EB;
 }
 
@@ -110,7 +110,7 @@ body {
 .guide-note {
     margin-top: 8px;
     background: var(--guide-red-soft);
-    border-left: 4px solid #C0282D;
+    border-left: 4px solid #D32F2F;
     border-radius: 10px;
     padding: 20px 24px;
     font-size: 18px;
