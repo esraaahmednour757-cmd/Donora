@@ -11,7 +11,7 @@
   --text: #263238;
   --muted: #66758a;
   --border: #E2E8F0;
-  --page-bg: #F5F9FF;
+  --page-bg: #F5F9FF;       
   --white: #fff;
   --blue: #1565c0;
   --blue-dark: #0d47a1;
@@ -22,7 +22,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   background: var(--page-bg);
   color: var(--text);
-  line-height: 1.75;
+  line-height: 1.6;
 }
 
 .site-header {
@@ -120,8 +120,8 @@ blockquote {
 }
 
 .page p {
-  font-size: 18px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.6;
   color: #263238;
 }
 
@@ -172,7 +172,7 @@ blockquote {
   border-radius: 11px;
   padding: 15px 20px 15px 60px;
   min-height: 66px;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.6;
   color: #263238;
   background: #fff;
