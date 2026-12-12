@@ -1,8 +1,9 @@
 <?php
 $config = require __DIR__ . '/config.php';
+$port = $config['port'] ?? 3306;
 try {
     $pdo = new PDO(
-        "mysql:host={$config['host']};port=3307;dbname={$config['dbname']};charset=utf8mb4",
+        "mysql:host={$config['host']};port={$port};dbname={$config['dbname']};charset=utf8mb4",
         $config['user'],
         $config['pass'],
         [
@@ -11,5 +12,5 @@ try {
         ]
     );
 } catch (PDOException $e) {
-    die($e->getMessage());
+    die('Database connection failed.');
 }
