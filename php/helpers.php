@@ -1,6 +1,8 @@
 <?php
-// غيّري الاسم ده لو فولدر المشروع في htdocs اسمه غير Donora
-const BASE_URL = '/Donora';
+// بيحسب مسار المشروع لوحده أيًا كان مكانه في htdocs
+$root    = str_replace('\\', '/', dirname(__DIR__));
+$docRoot = rtrim(str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'])), '/');
+define('BASE_URL', str_replace(' ', '%20', substr($root, strlen($docRoot))));
 
 // عرض أي نص جاي من المستخدم بشكل آمن
 function e($value): string
