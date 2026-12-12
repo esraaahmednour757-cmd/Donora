@@ -1,3 +1,14 @@
+<?php
+require __DIR__ . '/../../php/session.php';
+require __DIR__ . '/../../php/db.php';
+
+$errors = flash_get('errors', []);
+$old    = flash_get('old', []);
+
+$governorates = $pdo->query('SELECT id, name FROM governorates ORDER BY name')->fetchAll();
+$bloodTypes   = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+$oldMethods   = (array)($old['contactMethod'] ?? []);
+?>
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 
@@ -18,7 +29,7 @@
 <body>
 
     <!-- Header -->
-    <header class="d-header"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><nav class="d-nav"><a href="../../index.html">Home</a><a href="../donation/find-donors.html">Find Donors</a><a href="../donation/requests.html">Blood Requests</a><a href="../articles/why-donate.html">Why Donate?</a><a href="../articles/articles.html">Medical Articles</a><a href="../profile/summary.html">My Account</a></nav><div class="d-actions"><a class="d-register" href="create-account.html">Create Account</a><a class="d-login" href="login.html">Login</a></div></header>
+    <header class="d-header"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><nav class="d-nav"><a href="../../index.html">Home</a><a href="../donation/find-donors.html">Find Donors</a><a href="../donation/requests.html">Blood Requests</a><a href="../articles/why-donate.html">Why Donate?</a><a href="../articles/articles.html">Medical Articles</a><a href="../profile/summary.html">My Account</a></nav><div class="d-actions"><a class="d-register" href="create-account.php">Create Account</a><a class="d-login" href="login.php">Login</a></div></header>
 
     <!-- Signup Form -->
     <main class="signup-main">
@@ -33,7 +44,17 @@
                     Join Donora and help save lives.
                 </p>
 
-                <form action="#" method="post" enctype="multipart/form-data">
+                <?php if ($errors): ?>
+                    <div class="signup-errors" role="alert">
+                        <ul>
+                            <?php foreach ($errors as $err): ?>
+                                <li><?= e($err) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
+
+                <form action="../../php/auth/register.php" method="post" enctype="multipart/form-data">
 
                     <!-- Full Name -->
                     <div class="signup-form-group">
@@ -44,6 +65,7 @@
                             name="name"
                             placeholder="Enter your full name"
                             autocomplete="name"
+                            value="<?= e($old['name'] ?? '') ?>"
                             required>
                     </div>
 
@@ -56,6 +78,7 @@
                             name="email"
                             placeholder="Enter your email"
                             autocomplete="email"
+                            value="<?= e($old['email'] ?? '') ?>"
                             required>
                     </div>
 
@@ -70,6 +93,7 @@
                                 name="password"
                                 placeholder="Enter your password"
                                 autocomplete="new-password"
+                                minlength="8"
                                 required>
                         </div>
 
@@ -81,6 +105,7 @@
                                 name="confirmPassword"
                                 placeholder="Confirm your password"
                                 autocomplete="new-password"
+                                minlength="8"
                                 required>
                         </div>
 
@@ -95,6 +120,7 @@
                             name="phone"
                             placeholder="Enter your phone number"
                             autocomplete="tel"
+                            value="<?= e($old['phone'] ?? '') ?>"
                             required>
                     </div>
 
@@ -104,28 +130,21 @@
 
                         <select id="bloodType" name="bloodType" required>
                             <option value="">Select your blood type</option>
-                            <option value="A+">A+</option>
-                            <option value="A-">A-</option>
-                            <option value="B+">B+</option>
-                            <option value="B-">B-</option>
-                            <option value="AB+">AB+</option>
-                            <option value="AB-">AB-</option>
-                            <option value="O+">O+</option>
-                            <option value="O-">O-</option>
+                            <?php foreach ($bloodTypes as $bt): ?>
+                                <option value="<?= e($bt) ?>" <?= ($old['bloodType'] ?? '') === $bt ? 'selected' : '' ?>><?= e($bt) ?></option>
+                            <?php endforeach; ?>
                         </select>
                     </div>
 
-                    <!-- Governorate -->
+                    <!-- Governorate (loaded from the database) -->
                     <div class="signup-form-group">
                         <label for="governorate">Governorate</label>
 
                         <select id="governorate" name="governorate" required>
                             <option value="">Select governorate</option>
-                            <option value="Cairo">Cairo</option>
-                            <option value="Giza">Giza</option>
-                            <option value="Alexandria">Alexandria</option>
-                            <option value="Sharqia">Sharqia</option>
-                            <option value="Qalyubia">Qalyubia</option>
+                            <?php foreach ($governorates as $g): ?>
+                                <option value="<?= (int)$g['id'] ?>" <?= (int)($old['governorate'] ?? 0) === (int)$g['id'] ? 'selected' : '' ?>><?= e($g['name']) ?></option>
+                            <?php endforeach; ?>
                         </select>
                     </div>
 
@@ -137,6 +156,7 @@
                             id="city"
                             name="city"
                             placeholder="Enter your city or center"
+                            value="<?= e($old['city'] ?? '') ?>"
                             required>
                     </div>
 
@@ -158,7 +178,8 @@
                             <input
                                 type="checkbox"
                                 name="contactMethod[]"
-                                value="WhatsApp">
+                                value="WhatsApp"
+                                <?= in_array('WhatsApp', $oldMethods, true) ? 'checked' : '' ?>>
                             <span>WhatsApp</span>
                         </label>
 
@@ -166,7 +187,8 @@
                             <input
                                 type="checkbox"
                                 name="contactMethod[]"
-                                value="Email">
+                                value="Email"
+                                <?= in_array('Email', $oldMethods, true) ? 'checked' : '' ?>>
                             <span>Email</span>
                         </label>
 
@@ -174,7 +196,8 @@
                             <input
                                 type="checkbox"
                                 name="contactMethod[]"
-                                value="Phone Call">
+                                value="Phone Call"
+                                <?= in_array('Phone Call', $oldMethods, true) ? 'checked' : '' ?>>
                             <span>Phone Call</span>
                         </label>
                     </fieldset>
@@ -198,7 +221,7 @@
 
                     <p class="signup-login-text">
                         Already have an account?
-                        <a href="login.html">Login</a>
+                        <a href="login.php">Login</a>
                     </p>
 
                 </form>

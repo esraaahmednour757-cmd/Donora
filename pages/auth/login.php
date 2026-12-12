@@ -1,3 +1,10 @@
+<?php
+require __DIR__ . '/../../php/session.php';
+
+$error      = flash_get('error');
+$success    = flash_get('success');
+$oldId      = flash_get('old_identifier', '');
+?>
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 
@@ -15,7 +22,7 @@
 <body>
 
     <!-- Header -->
-    <header class="d-header"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><nav class="d-nav"><a href="../../index.html">Home</a><a href="../donation/find-donors.html">Find Donors</a><a href="../donation/requests.html">Blood Requests</a><a href="../articles/why-donate.html">Why Donate?</a><a href="../articles/articles.html">Medical Articles</a><a href="../profile/summary.html">My Account</a></nav><div class="d-actions"><a class="d-register" href="create-account.html">Create Account</a><a class="d-login" href="login.html">Login</a></div></header>
+    <header class="d-header"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><nav class="d-nav"><a href="../../index.html">Home</a><a href="../donation/find-donors.html">Find Donors</a><a href="../donation/requests.html">Blood Requests</a><a href="../articles/why-donate.html">Why Donate?</a><a href="../articles/articles.html">Medical Articles</a><a href="../profile/summary.html">My Account</a></nav><div class="d-actions"><a class="d-register" href="create-account.php">Create Account</a><a class="d-login" href="login.php">Login</a></div></header>
 
 
     <!-- Login Content -->
@@ -31,7 +38,15 @@
                     Login to your Donora account
                 </p>
 
-                <form action="#" method="post">
+                <?php if ($success): ?>
+                    <p class="login-success" role="status"><?= e($success) ?></p>
+                <?php endif; ?>
+
+                <?php if ($error): ?>
+                    <p class="login-error" role="alert"><?= e($error) ?></p>
+                <?php endif; ?>
+
+                <form action="../../php/auth/login.php" method="post">
 
                     <div class="login-form-group">
                         <label for="email">
@@ -44,6 +59,7 @@
                             name="email"
                             placeholder="Enter your email or phone number"
                             autocomplete="username"
+                            value="<?= e($oldId) ?>"
                             required
                         >
                     </div>
@@ -75,7 +91,7 @@
 
                     <p class="signup-text">
                         New User?
-                        <a href="create-account.html">Create Account</a>
+                        <a href="create-account.php">Create Account</a>
                     </p>
 
                 </form>

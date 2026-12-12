@@ -172,3 +172,20 @@ body {
         font-size: 26px;
     }
 }
+.login-card .login-error,
+.login-card .login-success {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 0 0 16px;
+    font-weight: 600;
+    text-align: center;
+}
+.login-card .login-error {
+    background: #fdecea;
+    color: #b71c1c;
+}
+.login-card .login-success {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
