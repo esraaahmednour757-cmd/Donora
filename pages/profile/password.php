@@ -1,3 +1,47 @@
+<?php
+require __DIR__ . '/../../php/account.php';
+
+$self = BASE_URL . '/pages/profile/password.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!csrf_ok()) {
+        flash_set('errors', ['Your session expired. Please try again.']);
+        redirect($self);
+    }
+
+    $current = $_POST['currentPassword'] ?? '';
+    $new     = $_POST['newPassword'] ?? '';
+    $confirm = $_POST['confirmPassword'] ?? '';
+
+    $errors = [];
+
+    if (!password_verify($current, $user['password_hash'])) {
+        $errors[] = 'Current password is incorrect.';
+    }
+    if (strlen($new) < 8) {
+        $errors[] = 'New password must be at least 8 characters.';
+    }
+    if ($new !== $confirm) {
+        $errors[] = 'New passwords do not match.';
+    }
+    if ($current !== '' && $new === $current) {
+        $errors[] = 'New password must be different from the current one.';
+    }
+
+    if ($errors) {
+        flash_set('errors', $errors);
+        redirect($self);
+    }
+
+    $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')
+        ->execute([password_hash($new, PASSWORD_DEFAULT), $userId]);
+
+    session_regenerate_id(true);
+
+    flash_set('success', 'Your password has been changed successfully.');
+    redirect($self);
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -118,11 +162,16 @@
     </style>
 
 <link rel="stylesheet" href="../../css/layout.css">
+<style>
+        .flash{margin:0 0 18px;padding:12px 16px;border-radius:8px;font-size:14px;line-height:1.5;font-family:Arial,Helvetica,sans-serif}
+        .flash-error{background:#FDECEA;color:#B71C1C;border:1px solid #F5C6CB}
+        .flash-success{background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9}
+        .flash ul{margin:0;padding-left:18px}
+</style>
 </head>
 
 <body>
-<header class="d-header"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><nav class="d-nav"><a href="../../index.html">Home</a><a href="../donation/find-donors.html">Find Donors</a><a href="../donation/requests.html">Blood Requests</a><a href="../articles/why-donate.html">Why Donate?</a><a href="../articles/articles.html">Medical Articles</a><a href="summary.html">My Account</a></nav><div class="d-actions"><a class="d-register" href="../auth/create-account.html">Create Account</a><a class="d-login" href="../auth/login.html">Login</a></div></header>
-
+<?php account_header(); ?>
 
     <!-- ================= PASSWORD FORM ================= -->
 
@@ -132,74 +181,36 @@
 
             <h2>Change Password</h2>
 
+            <?= flash_box() ?>
 
-            <form>
+            <form action="password.php" method="post" autocomplete="off">
+                <?= csrf_field() ?>
 
                 <!-- Current Password -->
-
                 <div class="form-group">
-
-                    <label for="currentPassword">
-                        Current Password
-                    </label>
-
-                    <input
-                        type="password"
-                        class="form-control"
-                        id="currentPassword"
-                        name="currentPassword"
-                        required
-                    >
-
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" class="form-control" id="currentPassword"
+                           name="currentPassword" autocomplete="current-password" required>
                 </div>
-
 
                 <!-- New Password -->
-
                 <div class="form-group">
-
-                    <label for="newPassword">
-                        New Password
-                    </label>
-
-                    <input
-                        type="password"
-                        class="form-control"
-                        id="newPassword"
-                        name="newPassword"
-                        required
-                    >
-
+                    <label for="newPassword">New Password</label>
+                    <input type="password" class="form-control" id="newPassword"
+                           name="newPassword" minlength="8" autocomplete="new-password" required>
                 </div>
-
 
                 <!-- Confirm Password -->
-
                 <div class="form-group">
-
-                    <label for="confirmPassword">
-                        Confirm New Password
-                    </label>
-
-                    <input
-                        type="password"
-                        class="form-control"
-                        id="confirmPassword"
-                        name="confirmPassword"
-                        required
-                    >
-
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" class="form-control" id="confirmPassword"
+                           name="confirmPassword" minlength="8" autocomplete="new-password" required>
                 </div>
 
-
                 <!-- Button -->
-
                 <button type="submit" class="change-password-btn">
-
                     <i class="bi bi-shield-lock"></i>
-
                     Change Password
-
                 </button>
 
             </form>
@@ -208,10 +219,7 @@
 
     </main>
 
-
-
-
-<footer class="d-footer"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><p>Connecting donors and patients to save lives.</p><small>© 2026 Donora. All rights reserved.</small></footer>
+<?php account_footer(); ?>
 </body>
 
 </html>

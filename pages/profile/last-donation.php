@@ -1,3 +1,85 @@
+<?php
+require __DIR__ . '/../../php/account.php';
+
+$self = BASE_URL . '/pages/profile/last-donation.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!csrf_ok()) {
+        flash_set('errors', ['Your session expired. Please try again.']);
+        redirect($self);
+    }
+
+    $date = trim($_POST['donationDate'] ?? '');
+    $d    = DateTime::createFromFormat('Y-m-d', $date);
+
+    if (!$d || $d->format('Y-m-d') !== $date) {
+        flash_set('errors', ['Please select your donation date.']);
+        redirect($self);
+    }
+    if ($date > date('Y-m-d')) {
+        flash_set('errors', ['Donation date cannot be in the future.']);
+        redirect($self);
+    }
+    if ($date < '1950-01-01') {
+        flash_set('errors', ['Please enter a valid donation date.']);
+        redirect($self);
+    }
+
+    $stmt = $pdo->prepare('SELECT id FROM donations WHERE user_id = ? AND donation_date = ?');
+    $stmt->execute([$userId, $date]);
+    if ($stmt->fetch()) {
+        flash_set('errors', ['You already recorded a donation on this date.']);
+        redirect($self);
+    }
+
+    try {
+        $pdo->beginTransaction();
+
+        $pdo->prepare('INSERT INTO donations (user_id, donation_date) VALUES (?, ?)')
+            ->execute([$userId, $date]);
+
+        // الإخفاء 90 يوم بيتحسب من آخر تبرع
+        $stmt = $pdo->prepare('SELECT MAX(donation_date) FROM donations WHERE user_id = ?');
+        $stmt->execute([$userId]);
+        $latest    = $stmt->fetchColumn();
+        $hideUntil = (new DateTime($latest))->modify('+90 days')->format('Y-m-d');
+
+        if ($hideUntil > date('Y-m-d')) {
+            // لو المستخدم كان موقف نفسه لتاريخ أبعد، سيبي الأبعد
+            if ((int)$user['is_available'] === 0 && $user['unavailable_until'] !== null
+                && $user['unavailable_until'] > $hideUntil) {
+                $hideUntil = $user['unavailable_until'];
+            }
+            $pdo->prepare('UPDATE users SET is_available = 0, unavailable_until = ? WHERE id = ?')
+                ->execute([$hideUntil, $userId]);
+        }
+
+        $pdo->commit();
+    } catch (PDOException $ex) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        error_log('Donation insert failed: ' . $ex->getMessage());
+        flash_set('errors', ['Something went wrong. Please try again.']);
+        redirect($self);
+    }
+
+    $msg = 'Your last donation has been recorded.';
+    if ($hideUntil > date('Y-m-d')) {
+        $msg .= ' You will be hidden from donor searches until ' . $hideUntil . '.';
+    }
+    flash_set('success', $msg);
+    redirect($self);
+}
+
+// ---------- GET ----------
+$stmt = $pdo->prepare(
+    'SELECT donation_date FROM donations WHERE user_id = ? ORDER BY donation_date DESC LIMIT 5'
+);
+$stmt->execute([$userId]);
+$history = $stmt->fetchAll(PDO::FETCH_COLUMN);
+$lastDonation = $history[0] ?? null;
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -250,229 +332,81 @@
     </style>
 
 <link rel="stylesheet" href="../../css/layout.css">
+<style>
+        .flash{margin:0 0 18px;padding:12px 16px;border-radius:8px;font-size:14px;line-height:1.5;font-family:Arial,Helvetica,sans-serif}
+        .flash-error{background:#FDECEA;color:#B71C1C;border:1px solid #F5C6CB}
+        .flash-success{background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9}
+        .flash ul{margin:0;padding-left:18px}
+</style>
 </head>
 
 
 <body>
-<header class="d-header"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><nav class="d-nav"><a href="../../index.html">Home</a><a href="../donation/find-donors.html">Find Donors</a><a href="../donation/requests.html">Blood Requests</a><a href="../articles/why-donate.html">Why Donate?</a><a href="../articles/articles.html">Medical Articles</a><a href="summary.html">My Account</a></nav><div class="d-actions"><a class="d-register" href="../auth/create-account.html">Create Account</a><a class="d-login" href="../auth/login.html">Login</a></div></header>
+<?php account_header(); ?>
 
+<!-- ================= MAIN CONTENT ================= -->
+<main class="donation-container">
 
-    <!-- ================= MAIN CONTENT ================= -->
+    <?= flash_box() ?>
 
-    <main class="donation-container">
+    <div class="row g-4">
 
-
-        <!-- Success Alert -->
-
-        <div id="successAlert" class="success-alert d-none">
-
-            <i class="bi bi-check-circle"></i>
-
-            <span id="successMessage"></span>
-
+        <!-- ================= LAST DONATION DATE ================= -->
+        <div class="col-lg-4 col-md-5">
+            <div class="last-donation-card">
+                <span class="last-donation-label">Last Donation Date</span>
+                <span class="last-donation-date" id="lastDonationDate">
+                    <?= $lastDonation ? e($lastDonation) : 'No donation recorded' ?>
+                </span>
+            </div>
         </div>
 
+        <!-- ================= DONATION FORM ================= -->
+        <div class="col-lg-8 col-md-7">
+            <div class="donation-card">
 
-        <div class="row g-4">
+                <h2 class="page-title">Last Donation</h2>
 
+                <form action="last-donation.php" method="post" id="donationForm">
+                    <?= csrf_field() ?>
 
-            <!-- ================= LAST DONATION DATE ================= -->
+                    <!-- Donation Date -->
+                    <div class="mb-3">
+                        <label for="donationDate" class="form-label">Donation Date</label>
+                        <input type="date" id="donationDate" name="donationDate"
+                               class="form-control" max="<?= e(date('Y-m-d')) ?>" required>
+                    </div>
 
-            <div class="col-lg-4 col-md-5">
+                    <!-- Confirm Button -->
+                    <button type="submit" class="confirm-btn">
+                        <i class="bi bi-check-circle"></i>
+                        Confirm Donation
+                    </button>
 
-                <div class="last-donation-card">
+                    <!-- Information -->
+                    <div class="info-alert">
+                        After recording your last donation, your name will be hidden
+                        from donors for 90 days from your donation date.
+                    </div>
+                </form>
 
-                    <span class="last-donation-label">
-
-                        Last Donation Date
-
-                    </span>
-
-                    <span class="last-donation-date"
-                          id="lastDonationDate">
-
-                        No donation recorded
-
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <!-- ================= DONATION FORM ================= -->
-
-            <div class="col-lg-8 col-md-7">
-
-                <div class="donation-card">
-
-
-                    <h2 class="page-title">
-
-                        Last Donation
-
-                    </h2>
-
-
-                    <form id="donationForm">
-
-
-                        <!-- Donation Date -->
-
-                        <div class="mb-3">
-
-                            <label for="donationDate"
-                                   class="form-label">
-
-                                Donation Date
-
-                            </label>
-
-                            <input
-                                type="date"
-                                id="donationDate"
-                                class="form-control"
-                                required
-                            >
-
-                        </div>
-
-
-                        <!-- Confirm Button -->
-
-                        <button type="submit"
-                                class="confirm-btn">
-
-                            <i class="bi bi-check-circle"></i>
-
-                            Confirm Donation
-
-                        </button>
-
-
-                        <!-- Information -->
-
-                        <div class="info-alert">
-
-                            After recording your last donation,
-                            your name will be hidden from donors
-                            for 90 days from your donation date.
-
-                        </div>
-
-
-                    </form>
-
-
-                </div>
+                <?php if (count($history) > 1): ?>
+                    <div style="margin-top:20px;font-size:14px;color:#64748B;">
+                        <strong style="color:#263238;">Previous donations</strong>
+                        <ul style="margin:8px 0 0;padding-left:18px;">
+                            <?php foreach (array_slice($history, 1) as $h): ?>
+                                <li><?= e($h) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
 
             </div>
-
-
         </div>
 
+    </div>
+</main>
 
-    </main>
-
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer class="d-footer"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><p>Connecting donors and patients to save lives.</p><small>© 2026 Donora. All rights reserved.</small></footer>
-
-
-    <!-- ================= JAVASCRIPT ================= -->
-
-    <script>
-
-        const donationForm = document.getElementById("donationForm");
-
-        const donationDateInput = document.getElementById("donationDate");
-
-        const lastDonationDate = document.getElementById("lastDonationDate");
-
-        const successAlert = document.getElementById("successAlert");
-
-        const successMessage = document.getElementById("successMessage");
-
-
-        // ================= CONFIRM DONATION =================
-
-        donationForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-
-            // Get selected date
-
-            const selectedDate = donationDateInput.value;
-
-
-            if (!selectedDate) {
-
-                alert("Please select your donation date.");
-
-                return;
-
-            }
-
-
-            // Convert selected date
-
-            const donationDate = new Date(selectedDate + "T00:00:00");
-
-
-            // Format donation date
-
-            const formattedDonationDate = donationDate.toLocaleDateString(
-                "en-CA"
-            );
-
-
-            // Add 90 days
-
-            const hiddenUntilDate = new Date(donationDate);
-
-            hiddenUntilDate.setDate(hiddenUntilDate.getDate() + 90);
-
-
-            // Format hidden until date
-
-            const formattedHiddenDate = hiddenUntilDate.toLocaleDateString(
-                "en-CA"
-            );
-
-
-            // Update Last Donation Date Card
-
-            lastDonationDate.textContent = formattedDonationDate;
-
-
-            // Update Success Message
-
-            successMessage.textContent =
-                "Your last donation has been recorded. " +
-                "You will be hidden from donor searches until " +
-                formattedHiddenDate + ".";
-
-
-            // Show Alert
-
-            successAlert.classList.remove("d-none");
-
-
-            // Scroll to top
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-
-
-        });
-
-    </script>
-
-
+<?php account_footer(); ?>
 </body>
-
 </html>
