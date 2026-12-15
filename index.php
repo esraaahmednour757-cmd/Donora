@@ -14,21 +14,21 @@
     <!-- Header Section -->
 
     <header class="d-header">
-      <a class="d-logo" href="index.html"
+      <a class="d-logo" href="index.php"
         ><img src="images/logo.jpg" alt="Donora logo" /><span>Donora</span></a
       >
       <nav class="d-nav">
-        <a href="index.html" class="active">Home</a
-        ><a href="index.html#find-donors">Find Donors</a
-        ><a href="pages/donation/requests.html">Blood Requests</a
-        ><a href="pages/articles/why-donate.html">Why Donate?</a
-        ><a href="pages/articles/articles.html">Medical Articles</a
+        <a href="index.php" class="active">Home</a
+        ><a href="index.php#find-donors">Find Donors</a
+        ><a href="pages/donation/requests.php">Blood Requests</a
+        ><a href="pages/articles/why-donate.php">Why Donate?</a
+        ><a href="pages/articles/articles.php">Medical Articles</a
         ><a href="pages/profile/summary.php">My Account</a>
       </nav>
       <div class="d-actions">
-        <a class="d-register" href="pages/auth/create-account.html"
+        <a class="d-register" href="pages/auth/create-account.php"
           >Create Account</a
-        ><a class="d-login" href="pages/auth/login.html">Login</a>
+        ><a class="d-login" href="pages/auth/login.php">Login</a>
       </div>
     </header>
 
@@ -55,11 +55,11 @@
             <!-- Hero Buttons -->
 
             <div class="hero-buttons">
-              <a href="pages/auth/create-account.html" class="btn-donate">
+              <a href="pages/auth/create-account.php" class="btn-donate">
                 Register as a Donor
               </a>
 
-              <a href="pages/donation/requests.html" class="btn-request">
+              <a href="pages/donation/requests.php" class="btn-request">
                 Create Blood Request
               </a>
 
@@ -117,7 +117,7 @@
           <div class="section-heading">
             <h2 class="section-title">Latest Blood Requests</h2>
 
-            <a href="pages/donation/requests.html" class="view-all-btn">
+            <a href="pages/donation/requests.php" class="view-all-btn">
               View All
             </a>
           </div>
@@ -175,7 +175,7 @@
     <!-- Footer -->
 
     <footer class="d-footer">
-      <a class="d-logo" href="index.html"
+      <a class="d-logo" href="index.php"
         ><img src="images/logo.jpg" alt="Donora logo" /><span>Donora</span></a
       >
       <p>Connecting donors and patients to save lives.</p>
