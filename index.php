@@ -1,3 +1,15 @@
+<?php
+require_once __DIR__ . '/php/session.php';
+require_once __DIR__ . '/php/db.php';
+$loggedIn = !empty($_SESSION['user_id']);
+
+$bloodTypes   = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+$governorates = $pdo->query('SELECT id, name FROM governorates ORDER BY name')->fetchAll();
+$totalDonors      = (int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
+$totalRequests    = (int)$pdo->query('SELECT COUNT(*) FROM blood_requests')->fetchColumn();
+$completedRequests = (int)$pdo->query("SELECT COUNT(*) FROM blood_requests WHERE status = 'fulfilled'")->fetchColumn();
+
+?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -8,6 +20,9 @@
 
     <link rel="stylesheet" href="css/main.css" />
     <link rel="stylesheet" href="css/layout.css" />
+      <style>
+        .search-form .form-group input { width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; background-color:var(--white); color:var(--text); font-size:15px; outline:none; }
+      </style>
   </head>
 
   <body>
@@ -26,9 +41,12 @@
         ><a href="pages/profile/summary.php">My Account</a>
       </nav>
       <div class="d-actions">
-        <a class="d-register" href="pages/auth/create-account.php"
-          >Create Account</a
-        ><a class="d-login" href="pages/auth/login.php">Login</a>
+        <?php if ($loggedIn): ?>
+          <a class="d-login" href="php/auth/logout.php">Logout</a>
+        <?php else: ?>
+          <a class="d-register" href="pages/auth/create-account.php">Create Account</a>
+          <a class="d-login" href="pages/auth/login.php">Login</a>
+        <?php endif; ?>
       </div>
     </header>
 
@@ -55,15 +73,14 @@
             <!-- Hero Buttons -->
 
             <div class="hero-buttons">
-              <a href="pages/auth/create-account.php" class="btn-donate">
-                Register as a Donor
-              </a>
-
-              <a href="pages/donation/requests.php" class="btn-request">
-                Create Blood Request
-              </a>
-
-              <a href="#share" class="btn-share"> Share Donora with Friends </a>
+              <?php if ($loggedIn): ?>
+                <a href="pages/profile/summary.php" class="btn-donate">My Account</a>
+                <a href="pages/profile/my-requests.php" class="btn-request">Create Blood Request</a>
+              <?php else: ?>
+                <a href="pages/auth/create-account.php" class="btn-donate">Register as a Donor</a>
+                <a href="pages/auth/login.php" class="btn-request">Create Blood Request</a>
+              <?php endif; ?>
+              <a href="#" id="shareBtn" class="btn-share">Share Donora with Friends</a>
             </div>
           </div>
         </div>
@@ -75,36 +92,29 @@
         <div class="container">
           <h2 class="section-title">Find Blood Donors</h2>
 
-          <form class="search-form">
+                    <form class="search-form" method="get" action="pages/donation/find-donors.php">
             <div class="form-group">
               <label for="blood-type">Blood Type</label>
-              <select id="blood-type">
-                <option>All Blood Types</option>
-                <option>A+</option>
-                <option>A-</option>
-                <option>B+</option>
-                <option>B-</option>
-                <option>AB+</option>
-                <option>AB-</option>
-                <option>O+</option>
-                <option>O-</option>
+              <select id="blood-type" name="bloodType">
+                <option value="">All Blood Types</option>
+                <?php foreach ($bloodTypes as $b): ?>
+                  <option value="<?= e($b) ?>"><?= e($b) ?></option>
+                <?php endforeach; ?>
               </select>
             </div>
-
             <div class="form-group">
               <label for="governorate">Governorate</label>
-              <select id="governorate">
-                <option>All Governorates</option>
+              <select id="governorate" name="governorate">
+                <option value="">All Governorates</option>
+                <?php foreach ($governorates as $g): ?>
+                  <option value="<?= (int)$g['id'] ?>"><?= e($g['name']) ?></option>
+                <?php endforeach; ?>
               </select>
             </div>
-
             <div class="form-group">
               <label for="city">City</label>
-              <select id="city">
-                <option>All Cities</option>
-              </select>
+              <input type="text" id="city" name="city" placeholder="Any city">
             </div>
-
             <button type="submit" class="search-btn">Search</button>
           </form>
         </div>
@@ -136,7 +146,7 @@
             <div class="stat-icon">👥</div>
 
             <div class="stat-info">
-              <h3>16</h3>
+             <h3><?= $totalDonors ?></h3>
               <p>Total Donors</p>
             </div>
           </div>
@@ -145,7 +155,7 @@
             <div class="stat-icon">🩸</div>
 
             <div class="stat-info">
-              <h3>3</h3>
+              <h3><?= $totalRequests ?></h3>
               <p>Registered Requests</p>
             </div>
           </div>
@@ -154,7 +164,7 @@
             <div class="stat-icon">✓</div>
 
             <div class="stat-info">
-              <h3>3</h3>
+              <h3><?= $completedRequests ?></h3>
               <p>Completed Requests</p>
             </div>
           </div>
@@ -181,5 +191,18 @@
       <p>Connecting donors and patients to save lives.</p>
       <small>© 2026 Donora. All rights reserved.</small>
     </footer>
+          <script>
+                document.getElementById('shareBtn').addEventListener('click', function (e) {
+                  e.preventDefault();
+                  var url = window.location.origin + window.location.pathname;
+                  if (navigator.share) {
+                    navigator.share({ title: 'Donora', text: 'Donate blood, save lives.', url: url });
+                  } else if (navigator.clipboard) {
+                    navigator.clipboard.writeText(url).then(function () { alert('Link copied!'); });
+                  } else {
+                    prompt('Copy this link:', url);
+                  }
+                });
+          </script>
   </body>
 </html>
