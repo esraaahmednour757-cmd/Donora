@@ -17,7 +17,7 @@
       >
       <nav class="d-nav">
         <a href="../../index.html">Home</a
-        ><a href="../donation/find-donors.html">Find Donors</a
+        ><a href="../donation/find-donors.php">Find Donors</a
         ><a href="requests.html">Blood Requests</a
         ><a href="../articles/why-donate.html">Why Donate?</a
         ><a href="../articles/articles.html">Medical Articles</a
