@@ -111,15 +111,15 @@ if ($searched) {
   </head>
   <body>
     <header class="d-header">
-      <a class="d-logo" href="../../index.html"
+      <a class="d-logo" href="../../index.php"
         ><img src="../../images/logo.jpg" alt="Donora logo" /><span
           >Donora</span
         ></a
       >
       <nav class="d-nav">
-        <a href="../../index.html">Home</a>
+        <a href="../../index.php">Home</a>
         <a href="find-donors.php" class="active">Find Donors</a>
-        <a href="requests.html">Blood Requests</a>
+        <a href="requests.php">Blood Requests</a>
         <a href="../articles/why-donate.html">Why Donate?</a>
         <a href="../articles/articles.html">Medical Articles</a>
         <a href="../profile/summary.php">My Account</a>

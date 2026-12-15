@@ -29,7 +29,7 @@ $oldMethods   = (array)($old['contactMethod'] ?? []);
 <body>
 
     <!-- Header -->
-    <header class="d-header"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><nav class="d-nav"><a href="../../index.html">Home</a><a href="../donation/find-donors.php">Find Donors</a><a href="../donation/requests.html">Blood Requests</a><a href="../articles/why-donate.html">Why Donate?</a><a href="../articles/articles.html">Medical Articles</a><a href="../profile/summary.php">My Account</a></nav><div class="d-actions"><a class="d-register" href="create-account.php">Create Account</a><a class="d-login" href="login.php">Login</a></div></header>
+    <header class="d-header"><a class="d-logo" href="../../index.php"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><nav class="d-nav"><a href="../../index.php">Home</a><a href="../donation/find-donors.php">Find Donors</a><a href="../donation/requests.php">Blood Requests</a><a href="../articles/why-donate.html">Why Donate?</a><a href="../articles/articles.html">Medical Articles</a><a href="../profile/summary.php">My Account</a></nav><div class="d-actions"><a class="d-register" href="create-account.php">Create Account</a><a class="d-login" href="login.php">Login</a></div></header>
 
     <!-- Signup Form -->
     <main class="signup-main">
@@ -233,7 +233,7 @@ $oldMethods   = (array)($old['contactMethod'] ?? []);
     </main>
 
     <!-- Footer -->
-    <footer class="d-footer"><a class="d-logo" href="../../index.html"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><p>Connecting donors and patients to save lives.</p><small>© 2026 Donora. All rights reserved.</small></footer>
+    <footer class="d-footer"><a class="d-logo" href="../../index.php"><img src="../../images/logo.jpg" alt="Donora logo"><span>Donora</span></a><p>Connecting donors and patients to save lives.</p><small>© 2026 Donora. All rights reserved.</small></footer>
 
 </body>
 </html>
