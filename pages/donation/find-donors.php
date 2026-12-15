@@ -185,11 +185,15 @@ if ($searched) {
                     <?php endif; ?>
                   </div>
                   <div class="donor-actions">
-                    <?php foreach (($contacts[$d['id']] ?? []) as $method => $value):
-                        $link = contact_link($method, $value);
-                        if (!$link) { continue; } ?>
-                      <a class="donor-contact" href="<?= e($link[1]) ?>"><?= e($link[0]) ?></a>
-                    <?php endforeach; ?>
+                    <?php if (!$loggedIn): ?>
+                      <a class="donor-contact" href="../auth/login.php">Login to contact</a>
+                    <?php else: ?>
+                      <?php foreach (($contacts[$d['id']] ?? []) as $method => $value):
+                          $link = contact_link($method, $value);
+                          if (!$link) { continue; } ?>
+                        <a class="donor-contact" href="<?= e($link[1]) ?>"><?= e($link[0]) ?></a>
+                      <?php endforeach; ?>
+                    <?php endif; ?>
                   </div>
                 </article>
               <?php endforeach; ?>
