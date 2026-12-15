@@ -9,23 +9,23 @@
   </head>
   <body>
     <header class="d-header">
-      <a class="d-logo" href="../../index.html"
+      <a class="d-logo" href="../../index.php"
         ><img src="../../images/logo.jpg" alt="Donora logo" /><span
           >Donora</span
         ></a
       >
       <nav class="d-nav">
-        <a href="../../index.html">Home</a
-        ><a href="../donation/find-donors.html">Find Donors</a
-        ><a href="requests.html" class="active">Blood Requests</a
-        ><a href="../articles/why-donate.html">Why Donate?</a
-        ><a href="../articles/articles.html">Medical Articles</a
+        <a href="../../index.php">Home</a
+        ><a href="../donation/find-donors.php">Find Donors</a
+        ><a href="requests.php" class="active">Blood Requests</a
+        ><a href="../articles/why-donate.php">Why Donate?</a
+        ><a href="../articles/articles.php">Medical Articles</a
         ><a href="../profile/summary.php">My Account</a>
       </nav>
       <div class="d-actions">
-        <a class="d-register" href="../auth/create-account.html"
+        <a class="d-register" href="../auth/create-account.php"
           >Create Account</a
-        ><a class="d-login" href="../auth/login.html">Login</a>
+        ><a class="d-login" href="../auth/login.php">Login</a>
       </div>
     </header>
 
@@ -34,7 +34,7 @@
         <button class="new-request">Create New Request</button>
         <button
           class="donor-guide"
-          onclick="window.location.href = 'donor-guide.html'"
+          onclick="window.location.href = 'donor-guide.php'"
         >
           Donor Guidelines
         </button>
@@ -93,7 +93,7 @@
     </main>
 
     <footer class="d-footer">
-      <a class="d-logo" href="../../index.html"
+      <a class="d-logo" href="../../index.php"
         ><img src="../../images/logo.jpg" alt="Donora logo" /><span
           >Donora</span
         ></a
