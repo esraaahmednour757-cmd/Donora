@@ -76,8 +76,8 @@ if ($searched) {
     $stmt->execute($params);
     $donors = $stmt->fetchAll();
 
-    if ($donors) {
-        $ids  = array_column($donors, 'id');
+    if ($donors && $loggedIn) {
+          $ids  = array_column($donors, 'id');
         $in   = implode(',', array_fill(0, count($ids), '?'));
         $stmt = $pdo->prepare("SELECT user_id, method, value FROM user_contact_methods WHERE user_id IN ($in)");
         $stmt->execute($ids);
