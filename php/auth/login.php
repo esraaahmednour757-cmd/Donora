@@ -33,7 +33,7 @@ if ($user && password_verify($password, $user['password_hash'])) {
     $pdo->prepare('UPDATE users SET last_active_at = NOW() WHERE id = ?')->execute([$user['id']]);
 
     // غيّري الصفحة دي لما صفحة البروفايل تتعمل
-    redirect(BASE_URL . '/pages/profile/profile.php');
+    redirect(BASE_URL . '/pages/profile/summary.php');
 }
 
 flash_set('error', 'Incorrect email/phone or password.');
