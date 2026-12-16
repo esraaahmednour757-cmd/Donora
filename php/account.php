@@ -92,3 +92,31 @@ function account_footer(): void
 <footer class="d-footer"><a class="d-logo" href="{$b}/index.php"><img src="{$b}/images/logo.jpg" alt="Donora logo"><span>Donora</span></a><p>Connecting donors and patients to save lives.</p><small>© 2026 Donora. All rights reserved.</small></footer>
 HTML;
 }
+// ---------- شريط التنقل بين صفحات الحساب ----------
+// استخدمي: account_tabs('summary') بعد account_header() في كل صفحة بروفايل
+function account_tabs(string $active): void
+{
+    $tabs = [
+        'summary'       => ['Overview',      'summary.php'],
+        'profile'       => ['Profile',       'profile.php'],
+        'password'      => ['Password',      'password.php'],
+        'privacy'       => ['Privacy',       'privacy.php'],
+        'availability'  => ['Availability',  'availability.php'],
+        'last-donation' => ['Last Donation', 'last-donation.php'],
+        'my-requests'   => ['My Requests',   'my-requests.php'],
+    ];
+    $base = BASE_URL . '/pages/profile/';
+
+    echo '<style>
+.acct-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:22px 15px 6px;font-family:Arial,Helvetica,sans-serif}
+.acct-tabs a{background:#fff;border:1px solid #E2E8F0;border-radius:30px;padding:9px 16px;font-size:14px;color:#263238;text-decoration:none;transition:.2s}
+.acct-tabs a:hover{color:#1565C0;border-color:#1565C0}
+.acct-tabs a.active{background:#E3F2FD;color:#1565C0;border-color:#1565C0;font-weight:600}
+</style><nav class="acct-tabs">';
+
+    foreach ($tabs as $key => [$label, $file]) {
+        $cls = ($key === $active) ? ' class="active"' : '';
+        echo '<a href="' . e($base . $file) . '"' . $cls . '>' . e($label) . '</a>';
+    }
+    echo '</nav>';
+}
