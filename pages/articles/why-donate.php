@@ -20,7 +20,7 @@
         ><a href="../donation/find-donors.php">Find Donors</a
         ><a href="../donation/requests.php">Blood Requests</a
         ><a href="why-donate.php" class="active">Why Donate?</a
-        ><a href="articles.html">Medical Articles</a
+        ><a href="articles.php">Medical Articles</a
         ><a href="../profile/summary.php">My Account</a>
       </nav>
       <div class="d-actions">
