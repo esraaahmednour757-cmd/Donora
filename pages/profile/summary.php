@@ -101,13 +101,6 @@ $photoUrl    = !empty($user['photo'])
                 <a href="profile.php" class="edit-button" style="display:inline-block;text-decoration:none;text-align:center;">Edit My Information</a>
             </section>
 
-            <aside class="notifications">
-                <h2>Latest Notifications</h2>
-                <div class="empty-state">
-                    You have no new notifications.
-                </div>
-            </aside>
-
         </section>
     </main>
 
