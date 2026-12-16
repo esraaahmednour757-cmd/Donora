@@ -63,7 +63,7 @@ $msg = flash_get('msg');
             <a href="../../index.php">Home</a>
             <a href="../donation/find-donors.php">Find Donors</a>
             <a href="../donation/requests.php">Blood Requests</a>
-            <a href="why-donate.html">Why Donate?</a>
+            <a href="why-donate.php">Why Donate?</a>
             <a href="articles.php">Medical Articles</a>
             <a href="../profile/summary.php">My Account</a>
         </nav>

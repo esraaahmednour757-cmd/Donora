@@ -19,7 +19,7 @@
         <a href="../../index.php">Home</a
         ><a href="../donation/find-donors.php">Find Donors</a
         ><a href="requests.php">Blood Requests</a
-        ><a href="../articles/why-donate.html">Why Donate?</a
+        ><a href="../articles/why-donate.php">Why Donate?</a
         ><a href="../articles/articles.html">Medical Articles</a
         ><a href="../profile/summary.php">My Account</a>
       </nav>

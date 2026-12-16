@@ -81,7 +81,7 @@ function account_header(): void
 {
     $b = BASE_URL;
     echo <<<HTML
-<header class="d-header"><a class="d-logo" href="{$b}/index.php"><img src="{$b}/images/logo.jpg" alt="Donora logo"><span>Donora</span></a><nav class="d-nav"><a href="{$b}/index.php">Home</a><a href="{$b}/pages/donation/find-donors.php">Find Donors</a><a href="{$b}/pages/donation/requests.php">Blood Requests</a><a href="{$b}/pages/articles/why-donate.html">Why Donate?</a><a href="{$b}/pages/articles/articles.html">Medical Articles</a><a href="{$b}/pages/profile/summary.php" class="active">My Account</a></nav><div class="d-actions"><a class="d-login" href="{$b}/php/auth/logout.php">Logout</a></div></header>
+<header class="d-header"><a class="d-logo" href="{$b}/index.php"><img src="{$b}/images/logo.jpg" alt="Donora logo"><span>Donora</span></a><nav class="d-nav"><a href="{$b}/index.php">Home</a><a href="{$b}/pages/donation/find-donors.php">Find Donors</a><a href="{$b}/pages/donation/requests.php">Blood Requests</a><a href="{$b}/pages/articles/why-donate.php">Why Donate?</a><a href="{$b}/pages/articles/articles.html">Medical Articles</a><a href="{$b}/pages/profile/summary.php" class="active">My Account</a></nav><div class="d-actions"><a class="d-login" href="{$b}/php/auth/logout.php">Logout</a></div></header>
 HTML;
 }
 
