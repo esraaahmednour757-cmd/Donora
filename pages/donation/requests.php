@@ -6,10 +6,6 @@ $loggedIn     = !empty($_SESSION['user_id']);
 $bloodTypes   = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 $governorates = $pdo->query('SELECT id, name FROM governorates ORDER BY name')->fetchAll();
 
-// المدن اللي عليها طلبات مفتوحة (لقايمة City)
-$cities = $pdo->query(
-    "SELECT DISTINCT city FROM blood_requests WHERE status = 'open' ORDER BY city"
-)->fetchAll(PDO::FETCH_COLUMN);
 
 // بيحوّل وسيلة تواصل للينك جاهز
 if (!function_exists('contact_link')) {
@@ -44,11 +40,12 @@ if (!function_exists('contact_link')) {
 }
 
 // ---------- الفلاتر ----------
-$filters = ['latest' => 'Latest', 'urgent' => 'Urgent', 'critical' => 'Critical', 'ongoing' => 'Ongoing Need'];
-$filter  = $_GET['filter'] ?? 'latest';
+$filters = ['all' => 'All', 'normal' => 'Normal', 'urgent' => 'Urgent', 'critical' => 'Critical'];
+$filter  = $_GET['filter'] ?? 'all';
 if (!isset($filters[$filter])) {
-    $filter = 'latest';
+    $filter = 'all';
 }
+
 $bt   = $_GET['bloodType'] ?? '';
 $gov  = (int)($_GET['governorate'] ?? 0);
 $city = trim($_GET['city'] ?? '');
@@ -57,14 +54,11 @@ $city = trim($_GET['city'] ?? '');
 $where  = ["r.status = 'open'", '(r.needed_by IS NULL OR r.needed_by >= CURDATE())'];
 $params = [];
 
-if ($filter === 'urgent')       { $where[] = 'r.priority = ?'; $params[] = 'Urgent'; }
-elseif ($filter === 'critical') { $where[] = 'r.priority = ?'; $params[] = 'Critical'; }
-elseif ($filter === 'ongoing')  { $where[] = 'r.needed_by IS NULL'; }
+if ($filter !== 'all') { $where[] = 'r.priority = ?'; $params[] = ucfirst($filter); }
 
 if (in_array($bt, $bloodTypes, true)) { $where[] = 'r.blood_type = ?';     $params[] = $bt; }
 if ($gov > 0)                         { $where[] = 'r.governorate_id = ?'; $params[] = $gov; }
-if ($city !== '')                     { $where[] = 'r.city = ?';           $params[] = $city; }
-
+if ($city !== '')                     { $where[] = 'r.city LIKE ?';        $params[] = '%' . $city . '%'; }
 $stmt = $pdo->prepare(
     'SELECT r.id, r.blood_type, r.units, r.city, r.hospital, r.priority,
             r.needed_by, r.message, r.created_at,
@@ -136,6 +130,19 @@ function filter_url(string $key): string
         color: var(--white); text-decoration: none; font-weight: bold;
       }
       .request-contact:hover { background: var(--blue-dark); }
+      .search-section .form-group input {
+          width: 100%;
+          height: 65px;
+          background: var(--white);
+          color: var(--text);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 0 18px;
+          font-size: 17px;
+          outline: none;
+        }
+        .search-section .form-group input:focus { border-color: var(--blue); }
+
     </style>
   </head>
   <body>
@@ -210,12 +217,7 @@ function filter_url(string $key): string
 
         <div class="form-group">
           <label for="city">City</label>
-          <select id="city" name="city">
-            <option value="">All Cities</option>
-            <?php foreach ($cities as $c): ?>
-              <option value="<?= e($c) ?>" <?= $city === $c ? 'selected' : '' ?>><?= e($c) ?></option>
-            <?php endforeach; ?>
-          </select>
+          <input type="text" id="city" name="city" placeholder="Any city" value="<?= e($city) ?>" />
         </div>
 
         <button type="submit" class="search-btn">Search</button>
