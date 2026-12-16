@@ -32,23 +32,8 @@ $photoUrl    = !empty($user['photo'])
 </head>
 <body>
 
-    <?php account_header(); ?>
-
+    <?php account_header(); account_tabs('summary'); ?>
     <main class="page">
-
-        <nav class="account-nav">
-            <a href="summary.php" class="selected">Overview</a>
-            <a href="profile.php">Profile</a>
-            <a href="password.php">Password</a>
-            <a href="privacy.php">Privacy</a>
-            <a href="availability.php">Availability</a>
-            <a href="last-donation.php">Last Donation</a>
-            <a href="my-requests.php">My Requests</a>
-            <a href="#">Site Messages</a>
-            <a href="#">Bookmarks</a>
-            <a href="#">Blocked Users</a>
-            <a href="#">Notifications</a>
-        </nav>
 
         <?= flash_box() ?>
 
