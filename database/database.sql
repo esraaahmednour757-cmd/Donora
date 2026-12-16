@@ -148,6 +148,7 @@ CREATE TABLE article_comments (
     name       VARCHAR(100) NOT NULL,
     email      VARCHAR(150) NULL,
     comment    TEXT NOT NULL,
+    approved   TINYINT(1) NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_comment_article
         FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE
