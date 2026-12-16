@@ -695,26 +695,10 @@ button[type="submit"]:hover,
 </head>
 
 <body>
-<?php account_header(); ?>
+<?php account_header(); account_tabs('my-requests'); ?>
 
 <!-- ================= MAIN CONTENT ================= -->
 <main class="page-container">
-
-    <!-- Account Tabs -->
-    <div class="account-tabs">
-        <a href="summary.php" class="account-tab">Overview</a>
-        <a href="profile.php" class="account-tab">Profile</a>
-        <a href="password.php" class="account-tab">Password</a>
-        <a href="privacy.php" class="account-tab">Privacy</a>
-        <a href="availability.php" class="account-tab">Availability</a>
-        <a href="last-donation.php" class="account-tab">Last Donation</a>
-        <a href="my-requests.php" class="account-tab active">My Requests</a>
-        <a href="#" class="account-tab">Site Messages</a>
-        <a href="#" class="account-tab">Bookmarks</a>
-        <a href="#" class="account-tab">Blocked Users</a>
-        <a href="#" class="account-tab">Notifications</a>
-    </div>
-
     <?= flash_box() ?>
 
     <!-- ================= PAGE 1: REQUESTS LIST ================= -->
