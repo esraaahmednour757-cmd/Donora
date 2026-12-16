@@ -8,6 +8,15 @@ $governorates = $pdo->query('SELECT id, name FROM governorates ORDER BY name')->
 $totalDonors      = (int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
 $totalRequests    = (int)$pdo->query('SELECT COUNT(*) FROM blood_requests')->fetchColumn();
 $completedRequests = (int)$pdo->query("SELECT COUNT(*) FROM blood_requests WHERE status = 'fulfilled'")->fetchColumn();
+$latestRequests = $pdo->query(
+    "SELECT r.id, r.blood_type, r.units, r.city, r.hospital, r.priority, r.needed_by,
+            g.name AS governorate_name
+       FROM blood_requests r
+       JOIN governorates g ON g.id = r.governorate_id
+      WHERE r.status = 'open' AND (r.needed_by IS NULL OR r.needed_by >= CURDATE())
+      ORDER BY r.created_at DESC, r.id DESC
+      LIMIT 3"
+)->fetchAll();
 
 ?>
 <!doctype html>
@@ -22,6 +31,15 @@ $completedRequests = (int)$pdo->query("SELECT COUNT(*) FROM blood_requests WHERE
     <link rel="stylesheet" href="css/layout.css" />
       <style>
         .search-form .form-group input { width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; background-color:var(--white); color:var(--text); font-size:15px; outline:none; }
+                .home-requests { display: flex; flex-direction: column; gap: 14px; }
+        .home-request { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; }
+        .home-request.priority-urgent { border-left: 5px solid #f59e0b; }
+        .home-request.priority-critical { border-left: 5px solid var(--red); }
+        .home-request-blood { min-width: 58px; height: 58px; border-radius: 50%; background: var(--red); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: bold; }
+        .home-request-info { flex: 1; min-width: 200px; }
+        .home-request-info p { margin: 3px 0; color: var(--muted); }
+        .home-request-tag { font-size: 13px; padding: 3px 10px; border-radius: 20px; background: var(--blue-light); color: var(--blue-dark); }
+
       </style>
   </head>
 
@@ -132,9 +150,25 @@ $completedRequests = (int)$pdo->query("SELECT COUNT(*) FROM blood_requests WHERE
             </a>
           </div>
 
-          <div class="empty-requests">
-            No active blood requests at the moment.
-          </div>
+          <?php if (!$latestRequests): ?>
+            <div class="empty-requests">
+              No active blood requests at the moment.
+            </div>
+          <?php else: ?>
+            <div class="home-requests">
+              <?php foreach ($latestRequests as $r): ?>
+                <a class="home-request priority-<?= e(strtolower($r['priority'])) ?>" href="pages/donation/requests.php" style="text-decoration:none;color:inherit;">
+                  <div class="home-request-blood"><?= e($r['blood_type']) ?></div>
+                  <div class="home-request-info">
+                    <strong><?= (int)$r['units'] ?> unit(s) needed</strong>
+                    <span class="home-request-tag"><?= e($r['priority']) ?></span>
+                    <p><?= e($r['hospital']) ?> - <?= e($r['city']) ?>, <?= e($r['governorate_name']) ?></p>
+                  </div>
+                  <small><?= $r['needed_by'] ? 'By ' . e(date('M j, Y', strtotime($r['needed_by']))) : 'Ongoing need' ?></small>
+                </a>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
         </div>
       </section>
 
