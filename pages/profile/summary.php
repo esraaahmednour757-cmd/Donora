@@ -98,8 +98,7 @@ $photoUrl    = !empty($user['photo'])
                     <strong><?= e($user['created_at']) ?></strong>
                 </div>
 
-                <a href="profile.php" class="edit-button" style="display:inline-block;text-decoration:none;text-align:center;">Edit My Information</a>
-            </section>
+                <a href="profile.php" class="edit-button">Edit My Information</a>            </section>
 
         </section>
     </main>
