@@ -35,6 +35,7 @@ $photoUrl    = !empty($user['photo'])
     <?php account_header(); account_tabs('summary'); ?>
     <main class="page">
 
+
         <?= flash_box() ?>
 
         <section class="stats">
@@ -43,15 +44,6 @@ $photoUrl    = !empty($user['photo'])
                 <span>Blood Requests</span>
             </article>
 
-            <article class="stat-card">
-                <span class="stat-number">0</span>
-                <span>Incoming Messages</span>
-            </article>
-
-            <article class="stat-card">
-                <span class="stat-number">0</span>
-                <span>Sent Messages</span>
-            </article>
         </section>
 
         <section class="dashboard-grid">
