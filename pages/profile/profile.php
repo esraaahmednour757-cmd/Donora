@@ -308,7 +308,7 @@ $photoUrl = !empty($user['photo'])
 </head>
 
 <body>
-<?php account_header(); ?>
+<?php account_header(); account_tabs('profile'); ?>
 
     <main class="container">
         <section class="profile-container">

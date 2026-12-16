@@ -171,8 +171,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
-<?php account_header(); ?>
-
+<?php account_header(); account_tabs('password'); ?>
     <!-- ================= PASSWORD FORM ================= -->
 
     <main class="password-container">

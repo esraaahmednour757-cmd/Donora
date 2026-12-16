@@ -578,7 +578,7 @@ $isHidden = (int)$user['is_available'] === 0;
 </head>
 
 <body>
-<?php account_header(); ?>
+<?php account_header(); account_tabs('availability'); ?>
 
 <!-- ================= AVAILABILITY SETTINGS ================= -->
 <main class="availability-container">

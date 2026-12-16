@@ -406,8 +406,7 @@ if ($old) {
 </head>
 
 <body>
-<?php account_header(); ?>
-
+<?php account_header(); account_tabs('privacy'); ?>
 <!-- ================= PRIVACY FORM ================= -->
 <main class="privacy-container">
     <div class="privacy-card">

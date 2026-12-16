@@ -342,7 +342,7 @@ $lastDonation = $history[0] ?? null;
 
 
 <body>
-<?php account_header(); ?>
+<?php account_header(); account_tabs('last-donation'); ?>
 
 <!-- ================= MAIN CONTENT ================= -->
 <main class="donation-container">
