@@ -1,3 +1,7 @@
+<?php
+require __DIR__ . '/../../php/session.php';
+$loggedIn = !empty($_SESSION['user_id']);
+?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -22,11 +26,14 @@
         ><a href="../articles/articles.php">Medical Articles</a
         ><a href="../profile/summary.php">My Account</a>
       </nav>
-      <div class="d-actions">
-        <a class="d-register" href="../auth/create-account.php"
-          >Create Account</a
-        ><a class="d-login" href="../auth/login.php">Login</a>
-      </div>
+          <div class="d-actions">
+            <?php if ($loggedIn): ?>
+              <a class="d-login" href="../../php/auth/logout.php">Logout</a>
+            <?php else: ?>
+              <a class="d-register" href="../auth/create-account.php">Create Account</a>
+              <a class="d-login" href="../auth/login.php">Login</a>
+            <?php endif; ?>
+          </div>
     </header>
 
     <main class="container">

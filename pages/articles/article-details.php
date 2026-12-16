@@ -16,6 +16,7 @@ if (!$article) {
 }
 
 $isAdmin = ($_SESSION['role'] ?? '') === 'admin';
+$loggedIn = !empty($_SESSION['user_id']);
 $self    = BASE_URL . '/pages/articles/article-details.php?id=' . $id;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -93,6 +94,14 @@ $msg = flash_get('msg');
             <a href="articles.php">Medical Articles</a>
             <a href="../profile/summary.php">My Account</a>
         </nav>
+        <div class="d-actions">
+            <?php if ($loggedIn): ?>
+                <a class="d-login" href="../../php/auth/logout.php">Logout</a>
+            <?php else: ?>
+                <a class="d-register" href="../auth/create-account.php">Create Account</a>
+                <a class="d-login" href="../auth/login.php">Login</a>
+            <?php endif; ?>
+        </div>
     </header>
 
     <section class="article-details">
