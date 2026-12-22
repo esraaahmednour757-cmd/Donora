@@ -90,23 +90,6 @@ button {
     font-weight: bold;
 }
 
-.nav .nav-create {
-    background: var(--red);
-    color: var(--white);
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-.nav .nav-create:hover {
-    background: #B71C1C;
-    color: var(--white);
-}
-
-.nav .nav-login {
-    color: var(--blue);
-}
-
 /* ===== Main Content ===== */
 .container {
     max-width: 850px;
@@ -268,9 +251,6 @@ button {
         font-size: 14px;
     }
 
-    .nav .nav-create {
-        padding: 9px 14px;
-    }
 
     .container {
         margin: 45px auto;
