@@ -1,25 +1,16 @@
--- =====================================================
--- Donora Database
--- Import from phpMyAdmin: Import tab -> choose this file -> Go
--- =====================================================
-
 CREATE DATABASE IF NOT EXISTS donora
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
 USE donora;
-
--- -----------------------------------------------------
--- 1) Governorates (dropdown lists in all forms)
--- -----------------------------------------------------
+--  Governorates 
 CREATE TABLE governorates (
     id   INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(50) NOT NULL UNIQUE
 ) ENGINE=InnoDB;
 
--- -----------------------------------------------------
--- 2) Users (donors) - create-account + profile pages
--- -----------------------------------------------------
+-- 2) Users 
+
 CREATE TABLE users (
     id                INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name              VARCHAR(100) NOT NULL,
@@ -35,11 +26,11 @@ CREATE TABLE users (
     photo             VARCHAR(255) NULL,              -- file path only, not the image itself
     role              ENUM('user','admin') NOT NULL DEFAULT 'user',
 
-    -- Availability (availability page)
+    -- Availability 
     is_available      TINYINT(1) NOT NULL DEFAULT 1,
     unavailable_until DATE NULL,
 
-    -- Privacy (privacy + profile pages)
+    -- Privacy 
     show_last_active  TINYINT(1) NOT NULL DEFAULT 0,
     last_active_at    DATETIME NULL,
 
@@ -48,13 +39,12 @@ CREATE TABLE users (
     CONSTRAINT fk_users_governorate
         FOREIGN KEY (governorate_id) REFERENCES governorates(id),
 
-    -- Speeds up the Find Donors search
+    
     INDEX idx_search (blood_type, governorate_id, city)
 ) ENGINE=InnoDB;
 
--- -----------------------------------------------------
--- 3) Contact methods a donor allows (privacy page)
--- -----------------------------------------------------
+-- Contact methods 
+
 CREATE TABLE user_contact_methods (
     id      INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id INT UNSIGNED NOT NULL,
@@ -65,9 +55,7 @@ CREATE TABLE user_contact_methods (
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- -----------------------------------------------------
--- 4) Weekly availability schedule (availability page)
--- -----------------------------------------------------
+--  availability schedule 
 CREATE TABLE donor_availability (
     id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id     INT UNSIGNED NOT NULL,
@@ -79,9 +67,7 @@ CREATE TABLE donor_availability (
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- -----------------------------------------------------
--- 5) Donation history (last-donation page)
--- -----------------------------------------------------
+-- last-donation page
 CREATE TABLE donations (
     id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id       INT UNSIGNED NOT NULL,
@@ -92,9 +78,7 @@ CREATE TABLE donations (
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- -----------------------------------------------------
--- 6) Blood requests (requests + my-requests pages)
--- -----------------------------------------------------
+-- Blood requests
 CREATE TABLE blood_requests (
     id             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id        INT UNSIGNED NOT NULL,
@@ -116,7 +100,7 @@ CREATE TABLE blood_requests (
         FOREIGN KEY (governorate_id) REFERENCES governorates(id)
 ) ENGINE=InnoDB;
 
--- Contact methods chosen for each request
+-- Contact methods 
 CREATE TABLE request_contact_methods (
     id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     request_id INT UNSIGNED NOT NULL,
@@ -127,9 +111,7 @@ CREATE TABLE request_contact_methods (
         FOREIGN KEY (request_id) REFERENCES blood_requests(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- -----------------------------------------------------
--- 7) Articles + comments (articles pages)
--- -----------------------------------------------------
+--  Articles
 CREATE TABLE articles (
     id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id    INT UNSIGNED NULL,
@@ -154,18 +136,12 @@ CREATE TABLE article_comments (
         FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- =====================================================
--- Seed data
--- =====================================================
+
 INSERT INTO governorates (name) VALUES
     ('Cairo'), ('Giza'), ('Alexandria'), ('Qalyubia'), ('Sharqia'),
     ('Gharbia'), ('Dakahlia'), ('Fayoum'), ('Minya'), ('Assiut'), ('Other');
 
--- -----------------------------------------------------
--- OPTIONAL: test donors to see the Find Donors page working.
--- Delete this block before the final version.
--- (password_hash is fake, these accounts cannot log in)
--- -----------------------------------------------------
+
 INSERT INTO users (name, email, password_hash, phone, blood_type, governorate_id, city) VALUES
     ('Test Donor One',   'test1@donora.com', 'TEST_ONLY', '01000000001', 'A+', 1, 'Nasr City'),
     ('Test Donor Two',   'test2@donora.com', 'TEST_ONLY', '01000000002', 'O-', 2, 'Dokki'),
