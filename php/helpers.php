@@ -1,7 +1,7 @@
 <?php
 const BASE_URL = '/Donora';
 
-function e($value): string   // no payload
+function e($value): string    //no payload
 {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
@@ -12,7 +12,7 @@ function redirect(string $url)
     exit;
 }
 
-function flash_set(string $key, $value): void
+function flash_set(string $key, $value): void   // store flash msg
 {
     $_SESSION['flash'][$key] = $value;
 }
