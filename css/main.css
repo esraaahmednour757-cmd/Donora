@@ -587,47 +587,6 @@ img {
 }
 
 
-/* Header */
-
-.header {
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    padding: 15px 4%;
-}
-
-.header .container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.header .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-}
-
-.header .logo img {
-    width: 55px;
-    height: 55px;
-    object-fit: contain;
-}
-
-.header .navbar {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.header .navbar a {
-    text-decoration: none;
-    color: var(--text);
-    font-weight: bold;
-}
-
-
 /* Add Article Button */
 
 .add-article-section {
