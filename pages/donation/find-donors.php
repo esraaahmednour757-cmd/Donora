@@ -114,8 +114,7 @@ if ($searched) {
       <a class="d-logo" href="../../index.php"
         ><img src="../../images/logo.jpg" alt="Donora logo" /><span
           >Donora</span
-        ></a
-      >
+        ></a>
       <nav class="d-nav">
         <a href="../../index.php">Home</a>
         <a href="find-donors.php" class="active">Find Donors</a>
