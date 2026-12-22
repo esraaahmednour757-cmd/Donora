@@ -20,6 +20,6 @@ function flash_set(string $key, $value): void   // store flash msg
 function flash_get(string $key, $default = null)
 {
     $value = $_SESSION['flash'][$key] ?? $default;
-    unset($_SESSION['flash'][$key]);
+    unset($_SESSION['flash'][$key]);  //remove msg from session
     return $value;
 }
