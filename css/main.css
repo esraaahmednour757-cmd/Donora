@@ -734,36 +734,6 @@ img {
     text-align: left;
 }
 
-.article-body h2 {
-    color: var(--blue-dark);
-    margin-bottom: 15px;
-    text-align: left;
-}
-
-.article-body h3 {
-    color: var(--blue);
-    margin-top: 25px;
-    margin-bottom: 10px;
-    text-align: left;
-}
-
-.article-body p {
-    margin-bottom: 15px;
-    text-align: left;
-}
-
-.article-body ul {
-    padding-left: 25px;
-    padding-right: 0;
-    margin-bottom: 20px;
-    text-align: left;
-}
-
-.article-body li {
-    margin-bottom: 10px;
-    text-align: left;
-}
-
 .article-heading {
     text-align: center;
     margin-bottom: 25px;
@@ -773,8 +743,6 @@ img {
     color: var(--blue-dark);
     margin-bottom: 15px;
 }
-
-
 
 /* =========================
    Comments Section
@@ -870,59 +838,6 @@ img {
     outline: none;
 }
 
-/* CAPTCHA */
-
-.captcha-container {
-    width: 100%;
-    height: 125px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 15px;
-    box-sizing: border-box;
-}
-
-.captcha-box {
-    width: 360px;
-    height: 90px;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    border: 1px solid #D6D6D6;
-    border-radius: 4px;
-    background: #FAFAFA;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-}
-
-.captcha-logo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.captcha-logo span {
-    color: var(--blue);
-    font-size: 35px;
-}
-
-.captcha-logo small {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.captcha-box label {
-    color: #000;
-    font-size: 14px;
-}
-
-.captcha-box input {
-    width: 30px;
-    height: 30px;
-    cursor: pointer;
-}
-
 /* Submit Button */
 
 .comment-submit {
@@ -940,17 +855,69 @@ img {
 .comment-submit:hover {
     background: var(--red-dark);
 }
+
 /* Add article */
-.add-article-section .container{flex-wrap:wrap}
-button.add-article-btn{border:0;cursor:pointer;font-family:inherit}
-.article-form{width:100%;display:grid;gap:12px;background:#fff;padding:20px;border:1px solid var(--border);border-radius:8px;margin-top:15px}
-.article-form[hidden]{display:none}
-.article-form input,.article-form textarea{padding:12px;border:1px solid var(--border);border-radius:6px;font:inherit}
-.article-form button{border:0;cursor:pointer;justify-self:start}
-#article-list{flex-wrap:wrap}
-#article-list{display:flex;gap:24px;justify-content:center}
-#article-list .article-card{margin:0;max-width:100%}
-button.read-more{background:none;border:0;cursor:pointer;color:var(--red);margin-left:12px}
+.add-article-section .container {
+    flex-wrap: wrap
+}
+
+button.add-article-btn {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit
+}
+
+.article-form {
+    width: 100%;
+    display: grid;
+    gap: 12px;
+    background: #fff;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-top: 15px
+}
+
+.article-form[hidden] {
+    display: none
+}
+
+.article-form input,
+.article-form textarea {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit
+}
+
+.article-form button {
+    border: 0;
+    cursor: pointer;
+    justify-self: start
+}
+
+#article-list {
+    flex-wrap: wrap
+}
+
+#article-list {
+    display: flex;
+    gap: 24px;
+    justify-content: center
+}
+
+#article-list .article-card {
+    margin: 0;
+    max-width: 100%
+}
+
+button.read-more {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--red);
+    margin-left: 12px
+}
 
 /* Donors Results (Find Donors) */
 .donors-results {
