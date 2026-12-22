@@ -15,15 +15,15 @@ CREATE TABLE users (
     id                INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name              VARCHAR(100) NOT NULL,
     email             VARCHAR(150) NOT NULL UNIQUE,
-    password_hash     VARCHAR(255) NOT NULL,          -- use password_hash() in PHP
+    password_hash     VARCHAR(255) NOT NULL,          -- use password_hash() 
     phone             VARCHAR(20)  NOT NULL,
     blood_type        ENUM('A+','A-','B+','B-','AB+','AB-','O+','O-') NOT NULL,
-    gender            ENUM('female','male') NULL,     -- NULL = prefer not to say
+    gender            ENUM('female','male') NULL,    
     governorate_id    INT UNSIGNED NOT NULL,
     city              VARCHAR(100) NOT NULL,
     date_of_birth     DATE NULL,
     bio               TEXT NULL,
-    photo             VARCHAR(255) NULL,              -- file path only, not the image itself
+    photo             VARCHAR(255) NULL,              -- file path only
     role              ENUM('user','admin') NOT NULL DEFAULT 'user',
 
     -- Availability 
@@ -49,7 +49,7 @@ CREATE TABLE user_contact_methods (
     id      INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id INT UNSIGNED NOT NULL,
     method  ENUM('whatsapp','phone','email','website') NOT NULL,
-    value   VARCHAR(255) NULL,                        -- whatsapp link / website link
+    value   VARCHAR(255) NULL,                     
     UNIQUE KEY uq_user_method (user_id, method),
     CONSTRAINT fk_ucm_user
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
