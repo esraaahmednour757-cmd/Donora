@@ -138,7 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // ---------- GET ----------
 $old        = flash_get('old', []);
-$showCreate = !empty($old);
+$showCreate = !empty($old) || isset($_GET['create']);
 
 $form = [
     'bloodType'   => $old['bloodType']   ?? '',
@@ -705,10 +705,10 @@ button[type="submit"]:hover,
     <section id="requestsPage" class="page-view <?= $showCreate ? '' : 'active' ?>">
 
         <div class="d-flex justify-content-end mb-4">
-            <button class="btn btn-red" onclick="showCreatePage()">
+            <a class="btn btn-red" href="my-requests.php?create=1">
                 <i class="bi bi-plus-circle me-1"></i>
                 Create New Request
-            </button>
+            </a>
         </div>
 
         <div class="custom-card p-4">
@@ -790,8 +790,7 @@ button[type="submit"]:hover,
                                     </form>
                                 <?php endif; ?>
 
-                                <form action="my-requests.php" method="post"
-                                      onsubmit="return confirm('Delete this request?');">
+                                <form action="my-requests.php" method="post">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="action" value="delete">
                                     <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
@@ -814,10 +813,10 @@ button[type="submit"]:hover,
     <section id="createPage" class="page-view <?= $showCreate ? 'active' : '' ?>">
 
         <div class="mb-4">
-            <button class="btn btn-outline-red" onclick="showRequestsPage()">
+            <a class="btn btn-outline-red" href="my-requests.php">
                 <i class="bi bi-arrow-left me-1"></i>
                 Back to My Requests
-            </button>
+            </a>
         </div>
 
         <div class="custom-card form-card">
@@ -952,22 +951,5 @@ button[type="submit"]:hover,
 </main>
 
 <?php account_footer(); ?>
-
-<!-- ================= JAVASCRIPT ================= -->
-<script>
-// Switch to Create Request Page
-function showCreatePage() {
-    document.getElementById("requestsPage").classList.remove("active");
-    document.getElementById("createPage").classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-// Switch to My Requests Page
-function showRequestsPage() {
-    document.getElementById("createPage").classList.remove("active");
-    document.getElementById("requestsPage").classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-</script>
 </body>
 </html>
