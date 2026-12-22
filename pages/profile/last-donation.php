@@ -38,14 +38,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->prepare('INSERT INTO donations (user_id, donation_date) VALUES (?, ?)')
             ->execute([$userId, $date]);
 
-        // الإخفاء 90 يوم بيتحسب من آخر تبرع
         $stmt = $pdo->prepare('SELECT MAX(donation_date) FROM donations WHERE user_id = ?');
         $stmt->execute([$userId]);
         $latest    = $stmt->fetchColumn();
         $hideUntil = (new DateTime($latest))->modify('+90 days')->format('Y-m-d');
 
         if ($hideUntil > date('Y-m-d')) {
-            // لو المستخدم كان موقف نفسه لتاريخ أبعد، سيبي الأبعد
             if ((int)$user['is_available'] === 0 && $user['unavailable_until'] !== null
                 && $user['unavailable_until'] > $hideUntil) {
                 $hideUntil = $user['unavailable_until'];
@@ -72,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect($self);
 }
 
-// ---------- GET ----------
+
 $stmt = $pdo->prepare(
     'SELECT donation_date FROM donations WHERE user_id = ? ORDER BY donation_date DESC LIMIT 5'
 );
@@ -89,18 +87,14 @@ $lastDonation = $history[0] ?? null;
 
     <title>Donora | Last Donation</title>
 
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
           rel="stylesheet">
 
 
     <style>
-
-        /* ================= GENERAL ================= */
 
         * {
             box-sizing: border-box;
@@ -113,9 +107,6 @@ $lastDonation = $history[0] ?? null;
             margin: 0;
             min-height: 100vh;
         }
-
-
-        /* ================= MAIN CONTAINER ================= */
 
         .donation-container {
             max-width: 1100px;
@@ -131,18 +122,12 @@ $lastDonation = $history[0] ?? null;
             box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05);
         }
 
-
-        /* ================= TITLE ================= */
-
         .page-title {
             color: #1554a5;
             font-size: 26px;
             font-weight: 700;
             margin-bottom: 25px;
         }
-
-
-        /* ================= FORM ================= */
 
         .form-label {
             font-size: 16px;
@@ -164,9 +149,6 @@ $lastDonation = $history[0] ?? null;
             box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
         }
 
-
-        /* ================= CONFIRM BUTTON ================= */
-
         .confirm-btn {
             width: 100%;
             height: 50px;
@@ -183,9 +165,6 @@ $lastDonation = $history[0] ?? null;
             background-color: #1d4ed8;
         }
 
-
-        /* ================= INFO ALERT ================= */
-
         .info-alert {
             background-color: #eaf8f4;
             border: 1px solid #d5e8df;
@@ -196,9 +175,6 @@ $lastDonation = $history[0] ?? null;
             line-height: 1.7;
             margin-top: 15px;
         }
-
-
-        /* ================= SUCCESS ALERT ================= */
 
         .success-alert {
             background-color: #eaf8f4;
@@ -213,9 +189,6 @@ $lastDonation = $history[0] ?? null;
         .success-alert i {
             margin-right: 8px;
         }
-
-
-        /* ================= LAST DONATION CARD ================= */
 
         .last-donation-card {
             background-color: #ffffff;
@@ -240,9 +213,6 @@ $lastDonation = $history[0] ?? null;
             color: #1554a5;
             font-weight: 600;
         }
-
-
-        /* ================= FOOTER ================= */
 
         .footer {
             background-color: #ffffff;
@@ -297,9 +267,6 @@ $lastDonation = $history[0] ?? null;
             font-size: 16px;
         }
 
-
-        /* ================= RESPONSIVE ================= */
-
         @media (max-width: 768px) {
 
             .donation-container {
@@ -344,14 +311,12 @@ $lastDonation = $history[0] ?? null;
 <body>
 <?php account_header(); account_tabs('last-donation'); ?>
 
-<!-- ================= MAIN CONTENT ================= -->
 <main class="donation-container">
 
     <?= flash_box() ?>
 
     <div class="row g-4">
 
-        <!-- ================= LAST DONATION DATE ================= -->
         <div class="col-lg-4 col-md-5">
             <div class="last-donation-card">
                 <span class="last-donation-label">Last Donation Date</span>
@@ -361,7 +326,6 @@ $lastDonation = $history[0] ?? null;
             </div>
         </div>
 
-        <!-- ================= DONATION FORM ================= -->
         <div class="col-lg-8 col-md-7">
             <div class="donation-card">
 
