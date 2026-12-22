@@ -1,5 +1,5 @@
- <?php
-require DIR . '/../../php/account.php';
+<?php
+require __DIR__ . '/../../php/account.php';
 
 $self         = BASE_URL . '/pages/profile/my-requests.php';
 $allowedBlood = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $action = $_POST['action'] ?? '';
 
-    //  Delete 
+    // ---------- Delete ----------
     if ($action === 'delete') {
         $pdo->prepare('DELETE FROM blood_requests WHERE id = ? AND user_id = ?')
             ->execute([(int)($_POST['id'] ?? 0), $userId]);
@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirect($self);
     }
 
-    // Mark as fulfilled 
+    // ---------- Mark as fulfilled ----------
     if ($action === 'fulfill') {
         $pdo->prepare("UPDATE blood_requests SET status = 'fulfilled' WHERE id = ? AND user_id = ? AND status = 'open'")
             ->execute([(int)($_POST['id'] ?? 0), $userId]);
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirect($self);
     }
 
-    // Create 
+    // ---------- Create ----------
     if ($action === 'create') {
         $bloodType     = $_POST['bloodType'] ?? '';
         $units         = (int)($_POST['units'] ?? 0);
@@ -98,7 +98,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         try {
             $pdo->beginTransaction();
-             $pdo->prepare(
+
+            $pdo->prepare(
                 'INSERT INTO blood_requests
                     (user_id, blood_type, units, governorate_id, city, hospital, priority, needed_by, message)
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
@@ -135,7 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect($self);
 }
 
-// GET 
+// ---------- GET ----------
 $old        = flash_get('old', []);
 $showCreate = !empty($old) || isset($_GET['create']);
 
@@ -218,13 +219,14 @@ $statusLabels = ['open' => 'Pending', 'fulfilled' => 'Fulfilled', 'cancelled' =>
             border-bottom: 1px solid var(--border);
             padding: 20px 0;
         }
-         .navbar-container {    
+
+        .navbar-container {
             max-width: 1520px;
             margin: auto;
             padding: 0 35px;
         }
 
-        .navbar-brand {    
+        .navbar-brand {
             font-size: 26px;
             font-weight: 800;
             color: #252d35;
@@ -379,7 +381,8 @@ $statusLabels = ['open' => 'Pending', 'fulfilled' => 'Fulfilled', 'cancelled' =>
             margin-bottom: 20px;
             box-shadow: 0 8px 25px rgba(25, 35, 45, 0.05);
         }
-         .blood-badge {
+
+        .blood-badge {
             background: var(--primary-light);
             color: var(--primary);
             padding: 8px 14px;
@@ -551,7 +554,8 @@ $statusLabels = ['open' => 'Pending', 'fulfilled' => 'Fulfilled', 'cancelled' =>
             .page-container {
                 padding: 25px 15px 50px;
             }
-             .footer-container {
+
+            .footer-container {
                 padding: 0 20px;
             }
         }
@@ -681,9 +685,6 @@ button[type="submit"]:hover,
     border-color: #ef4444;
 }
     </style>
-
-
-
 <link rel="stylesheet" href="../../css/layout.css">
 <style>
         .flash{margin:0 0 18px;padding:12px 16px;border-radius:8px;font-size:14px;line-height:1.5;font-family:Arial,Helvetica,sans-serif}
@@ -696,11 +697,11 @@ button[type="submit"]:hover,
 <body>
 <?php account_header(); account_tabs('my-requests'); ?>
 
-<!--  MAIN CONTENT -->
+<!-- ================= MAIN CONTENT ================= -->
 <main class="page-container">
     <?= flash_box() ?>
 
-    <!-- PAGE 1: REQUESTS LIST  -->
+    <!-- ================= PAGE 1: REQUESTS LIST ================= -->
     <section id="requestsPage" class="page-view <?= $showCreate ? '' : 'active' ?>">
 
         <div class="d-flex justify-content-end mb-4">
@@ -722,7 +723,74 @@ button[type="submit"]:hover,
 
                 <?php foreach ($requests as $r): ?>
                     <div class="request-card">
-                                 <form action="my-requests.php" method="post">
+
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+                            <div>
+                                <span class="blood-badge"><?= e($r['blood_type']) ?></span>
+                                <span class="ms-2 fw-bold fs-5">Blood Request</span>
+                            </div>
+                            <span class="status-badge"><?= e($statusLabels[$r['status']] ?? $r['status']) ?></span>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <p class="request-info mb-2">
+                                    <i class="bi bi-droplet-fill"></i>
+                                    <strong><?= (int)$r['units'] ?></strong> Blood Unit(s)
+                                </p>
+                                <p class="request-info mb-2">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                    <?= e($r['city']) ?>, <?= e($r['governorate_name']) ?>
+                                </p>
+                                <p class="request-info mb-2">
+                                    <i class="bi bi-hospital"></i>
+                                    <?= e($r['hospital']) ?>
+                                </p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <p class="request-info mb-2">
+                                    <i class="bi bi-exclamation-circle"></i>
+                                    Priority: <strong><?= e($r['priority']) ?></strong>
+                                </p>
+                                <p class="request-info mb-2">
+                                    <i class="bi bi-calendar"></i>
+                                    Needed By: <?= $r['needed_by'] ? e($r['needed_by']) : 'Not specified' ?>
+                                </p>
+                                <p class="request-info mb-2">
+                                    <i class="bi bi-chat-dots"></i>
+                                    Contact: <?= !empty($requestMethods[$r['id']]) ? e(implode(', ', $requestMethods[$r['id']])) : 'Not specified' ?>
+                                </p>
+                            </div>
+                        </div>
+
+                        <?php if (!empty($r['message'])): ?>
+                            <div class="mt-3 p-3 rounded" style="background:#fafaf8; border:1px solid var(--border);">
+                                <strong>Message:</strong>
+                                <p class="mb-0 mt-2"><?= nl2br(e($r['message'])) ?></p>
+                            </div>
+                        <?php endif; ?>
+
+                        <div class="border-top mt-4 pt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <small class="text-secondary">
+                                <i class="bi bi-clock me-1"></i>
+                                Created <?= e(date('Y-m-d H:i', strtotime($r['created_at']))) ?>
+                            </small>
+
+                            <div class="d-flex gap-2">
+                                <?php if ($r['status'] === 'open'): ?>
+                                    <form action="my-requests.php" method="post">
+                                        <?= csrf_field() ?>
+                                        <input type="hidden" name="action" value="fulfill">
+                                        <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+                                        <button type="submit" class="btn btn-outline-red btn-sm">
+                                            <i class="bi bi-check2-circle me-1"></i>
+                                            Mark Fulfilled
+                                        </button>
+                                    </form>
+                                <?php endif; ?>
+
+                                <form action="my-requests.php" method="post">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="action" value="delete">
                                     <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
@@ -741,7 +809,7 @@ button[type="submit"]:hover,
         </div>
     </section>
 
-    <!--  CREATE REQUEST  -->
+    <!-- ================= PAGE 2: CREATE REQUEST ================= -->
     <section id="createPage" class="page-view <?= $showCreate ? 'active' : '' ?>">
 
         <div class="mb-4">
@@ -797,7 +865,8 @@ button[type="submit"]:hover,
                             <?php endforeach; ?>
                         </select>
                     </div>
-                         <div class="col-md-6">
+
+                    <div class="col-md-6">
                         <label class="form-label" for="city">City</label>
                         <input type="text" class="form-control" id="city" name="city" maxlength="100"
                                placeholder="Enter city" value="<?= e($form['city']) ?>" required>
@@ -861,6 +930,8 @@ button[type="submit"]:hover,
                     <input type="date" class="form-control" id="neededBy" name="neededBy"
                            min="<?= e(date('Y-m-d')) ?>" value="<?= e($form['neededBy']) ?>">
                 </div>
+
+                <!-- Message -->
                 <div class="mb-4">
                     <label class="form-label" for="message">Message</label>
                     <textarea class="form-control" id="message" name="message" maxlength="1000"
