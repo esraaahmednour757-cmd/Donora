@@ -17,7 +17,7 @@ function contact_link(string $method, ?string $value): ?array
                 return ['WhatsApp', $value];
             }
             if ($value[0] === '@') {
-                return null; // username مفيش له لينك مباشر
+                return null; 
             }
             $digits = preg_replace('/\D/', '', $value);
             if ($digits === '') {
@@ -32,7 +32,7 @@ function contact_link(string $method, ?string $value): ?array
         case 'email':
             return ['Email', 'mailto:' . $value];
     }
-    return null; // website وأي حاجة تانية: بنتجاهلها
+    return null;
 }
 
 $searched = !empty($_GET);
