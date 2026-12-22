@@ -6,8 +6,6 @@ $loggedIn     = !empty($_SESSION['user_id']);
 $bloodTypes   = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 $governorates = $pdo->query('SELECT id, name FROM governorates ORDER BY name')->fetchAll();
 
-
-// بيحوّل وسيلة تواصل للينك جاهز
 if (!function_exists('contact_link')) {
     function contact_link(string $method, ?string $value): ?array
     {
@@ -39,7 +37,6 @@ if (!function_exists('contact_link')) {
     }
 }
 
-// ---------- الفلاتر ----------
 $filters = ['all' => 'All', 'normal' => 'Normal', 'urgent' => 'Urgent', 'critical' => 'Critical'];
 $filter  = $_GET['filter'] ?? 'all';
 if (!isset($filters[$filter])) {
@@ -50,7 +47,6 @@ $bt   = $_GET['bloodType'] ?? '';
 $gov  = (int)($_GET['governorate'] ?? 0);
 $city = trim($_GET['city'] ?? '');
 
-// الطلبات المفتوحة بس، ومعدّاش تاريخ الاحتياج
 $where  = ["r.status = 'open'", '(r.needed_by IS NULL OR r.needed_by >= CURDATE())'];
 $params = [];
 
@@ -73,7 +69,6 @@ $stmt = $pdo->prepare(
 $stmt->execute($params);
 $requests = $stmt->fetchAll();
 
-// وسائل التواصل (للمسجّل بس)
 $contacts = [];
 if ($requests && $loggedIn) {
     $ids  = array_column($requests, 'id');
@@ -85,7 +80,6 @@ if ($requests && $loggedIn) {
     }
 }
 
-// لينك الفلتر بيحافظ على باقي خيارات البحث
 function filter_url(string $key): string
 {
     $q = $_GET;
