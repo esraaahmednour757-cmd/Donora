@@ -1,7 +1,7 @@
 <?php
 const BASE_URL = '/Donora';
 
-function e($value): string
+function e($value): string   // no payload
 {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
