@@ -1,3 +1,4 @@
+//connection db 
 <?php
 $config = require __DIR__ . '/config.php';
 $port = $config['port'] ?? 3306;
